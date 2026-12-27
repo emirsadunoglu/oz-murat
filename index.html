@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Öz Murat Alüminyum — Aracı olmadan kendi atölyemizden imalattan halka Alüminyum Kapı &amp; Pencere İmalatı, PVC Pencere, Cam Balkon, Çelik Kapı ve Duşakabin sistemleri. Kendi atölyemizdeki imalat süreçlerinde Pimapen, Akpa ve ASAŞ gibi sektörün öncü markalarının orijinal profillerini kullanıyoruz." />
+  <meta name="keywords" content="Öz Murat Alüminyum, Pimapen, Akpa, ASAŞ, Alüminyum Kapı Pencere İmalatı, PVC Pencere, Cam Balkon, Çelik Kapı, Duşakabin, İmalattan Halka" />
+  <title>ÖZ MURAT ALÜMİNYUM — İmalattan Halka Alüminyum, PVC, Cam Balkon, Çelik Kapı &amp; Duşakabin</title>
+  <link rel="stylesheet" href="./shared/theme.css?v=4" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    .hero-section {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+      padding: 52px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+      font-weight: 700;
+      color: var(--ink-900);
+      margin-bottom: 16px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.02rem;
+      color: var(--ink-600);
+      max-width: 500px;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .metric-item strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--ink-900);
+    }
+
+    .metric-item span {
+      font-size: 0.8rem;
+      color: var(--ink-500);
+    }
+
+    /* Sade Açık Renk 3D Önizleme Kartı */
+    .preview-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .preview-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tab-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-600);
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink-900);
+    }
+
+    .tab-btn.active {
+      background: var(--ink-900);
+      color: #FFFFFF;
+      border-color: var(--ink-900);
+    }
+
+    .preview-viewport {
+      height: 390px;
+      width: 100%;
+      position: relative;
+      background: radial-gradient(circle at 50% 35%, #FFFFFF 0%, #EAECEF 100%);
+      cursor: grab;
+    }
+
+    .preview-viewport:active {
+      cursor: grabbing;
+    }
+
+    .orbit-hint {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border-light);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      color: var(--ink-600);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .preview-bottom {
+      padding: 14px 18px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Bölümler */
+    .section {
+      padding: 68px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+      color: var(--ink-900);
+    }
+
+    .section-head p {
+      color: var(--ink-600);
+      max-width: 460px;
+      font-size: 0.94rem;
+    }
+
+    .cat-filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .cat-btn {
+      padding: 8px 15px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      color: var(--ink-600);
+      transition: all 0.15s ease;
+    }
+
+    .cat-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink-900);
+    }
+
+    .cat-btn.active {
+      background: var(--ink-900);
+      color: #FFFFFF;
+      border-color: var(--ink-900);
+    }
+
+    /* Sade Portal Kartları */
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .portal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .portal-box:hover {
+      border-color: var(--accent-primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .portal-box h3 {
+      font-size: 1.12rem;
+    }
+
+    .portal-box p {
+      font-size: 0.88rem;
+      color: var(--ink-600);
+      margin-bottom: 8px;
+    }
+
+    .portal-link {
+      margin-top: auto;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .portal-grid {
+        grid-template-columns: 1fr;
+      }
+      .preview-viewport {
+        height: 330px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <!-- SADE MİMARİ HERO -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">İmalattan Halka • Kendi Atölyemizden Aracısız Üretim</span>
+          <h1 class="hero-title">
+            Alüminyum Kapı &amp; Pencere İmalatı, PVC, Cam Balkon, Çelik Kapı ve Duşakabin.
+          </h1>
+          <p class="hero-subtitle">
+            Aracı olmadan kendi atölyemizde üretim yapıyor, imalattan halka sunuyoruz. Kendi atölyemizdeki imalat süreçlerinde <strong>Pimapen, Akpa ve ASAŞ</strong> gibi sektörün öncü markalarının orijinal profillerini kullanıyoruz.
+          </p>
+
+          <div class="hero-cta">
+            <a href="./3d-studyo/index.html" class="btn btn-accent">
+              3D Model Stüdyosunu Aç ↗
+            </a>
+            <a href="#urun-vitrini" class="btn btn-outline">
+              Ürünleri İncele
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong>İmalattan Halka</strong>
+              <span>Aracısız Kendi Atölyemizden</span>
+            </div>
+            <div class="metric-item">
+              <strong>5 Ana Hizmet</strong>
+              <span>Alüminyum, PVC, Cam Balkon, Çelik, Duşakabin</span>
+            </div>
+            <div class="metric-item">
+              <strong>Orijinal Profil</strong>
+              <span>Pimapen, Akpa &amp; ASAŞ Tercihi</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sade 3D Önizleme -->
+        <div class="preview-card">
+          <div class="preview-topbar">
+            <strong id="hero-model-name" style="font-size:0.9rem;">Öz Murat 82 MD PVC Pencere</strong>
+            <div class="tab-row" id="hero-model-tabs">
+              <button class="tab-btn active" data-id="ozmurat-82-md">PVC Pencere</button>
+              <button class="tab-btn" data-id="celik-kapi-monoblok">Çelik Kapı</button>
+              <button class="tab-btn" data-id="celik-dograma-cephe">Çelik Doğrama</button>
+            </div>
+          </div>
+
+          <div class="preview-viewport">
+            <div id="hero-3d-canvas" style="width:100%; height:100%;"></div>
+            <div class="orbit-hint">Mouse sol tık basılı tutarak etrafında dönebilirsiniz</div>
+          </div>
+
+          <div class="preview-bottom">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-size:0.78rem; color:var(--ink-500); font-weight:600;">Renk:</span>
+              <button class="foil-swatch active" data-foil="anthracite" style="background:#2D343D;" title="Antrasit Gri"></button>
+              <button class="foil-swatch" data-foil="white" style="background:#F4F5F7;" title="Saf Beyaz"></button>
+              <button class="foil-swatch" data-foil="golden-oak" style="background:#B37840;" title="Altın Meşe"></button>
+              <button class="foil-swatch" data-foil="dark-walnut" style="background:#4C3325;" title="Koyu Ceviz"></button>
+              <button class="foil-swatch" data-foil="matte-black" style="background:#191C20;" title="Mat Siyah"></button>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button class="tab-btn" id="hero-toggle-open">Kanadı Aç</button>
+              <a id="hero-studio-link" href="./3d-studyo/index.html?urun=ozmurat-82-md" class="btn btn-primary btn-sm">
+                3D Stüdyoda Aç ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÜRÜN & HİZMET LİSTESİ -->
+    <section class="section" id="urun-vitrini">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">İmalattan Halka • Ürün &amp; Hizmet Portföyü</span>
+            <h2>Alüminyum İmalat, PVC, Cam Balkon, Çelik Kapı &amp; Duşakabin</h2>
+          </div>
+          <p>
+            Tüm ürünlerimizi aracı olmadan kendi atölyemizde üretiyoruz. Her sistemin renk seçeneğini önizleyebilir veya 3D Stüdyo sitemizde etrafında dönerek inceleyebilirsiniz.
+          </p>
+        </div>
+
+        <div class="cat-filter-row" id="home-cat-filters"></div>
+        <div class="product-grid" id="home-product-grid"></div>
+      </div>
+    </section>
+
+    <!-- KULLANDIĞIMIZ PROFİL MARKALARI -->
+    <section class="section" id="profil-markalari" style="padding-top: 10px;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Üretim Kalitesi</span>
+            <h2>Kullandığımız Profil Markaları</h2>
+          </div>
+          <p>
+            Kendi atölyemizdeki imalat süreçlerinde Pimapen, Akpa ve ASAŞ gibi sektörün öncü markalarının orijinal profillerini kullanıyoruz.
+          </p>
+        </div>
+
+        <div class="portal-grid">
+          <div class="portal-box">
+            <div style="height:48px; display:flex; align-items:center; margin-bottom:4px;">
+              <svg viewBox="0 0 180 42" width="160" height="38" aria-label="Pimapen Logo">
+                <rect x="1" y="3" width="34" height="34" rx="5" fill="#14181F"/>
+                <rect x="8" y="10" width="20" height="20" rx="2" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+                <line x1="18" y1="10" x2="18" y2="30" stroke="#FFFFFF" stroke-width="1.6"/>
+                <text x="44" y="28" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="20" fill="#14181F" letter-spacing="0.04em">PİMAPEN</text>
+              </svg>
+            </div>
+            <h3>Pimapen</h3>
+            <p>PVC pencere ve sürme kapı imalatımızda yüksek ısı ve ses yalıtımlı orijinal Pimapen profil serilerini kullanıyoruz.</p>
+          </div>
+
+          <div class="portal-box">
+            <div style="height:48px; display:flex; align-items:center; margin-bottom:4px;">
+              <svg viewBox="0 0 180 42" width="160" height="38" aria-label="Akpa Logo">
+                <rect x="1" y="3" width="34" height="34" rx="5" fill="#1E4D7B"/>
+                <path d="M10 29 L18 11 L26 29 M13 23 H23" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="44" y="28" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="20" fill="#14181F" letter-spacing="0.06em">AKPA</text>
+              </svg>
+            </div>
+            <h3>Akpa</h3>
+            <p>Alüminyum kapı &amp; pencere imalatı ve cam balkon sistemlerinde orijinal Akpa alüminyum profillerini işliyoruz.</p>
+          </div>
+
+          <div class="portal-box">
+            <div style="height:48px; display:flex; align-items:center; margin-bottom:4px;">
+              <svg viewBox="0 0 180 42" width="160" height="38" aria-label="ASAŞ Logo">
+                <rect x="1" y="3" width="34" height="34" rx="5" fill="#1F2630"/>
+                <polygon points="18,9 29,29 7,29" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+                <text x="44" y="28" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="20" fill="#14181F" letter-spacing="0.06em">ASAŞ</text>
+              </svg>
+            </div>
+            <h3>ASAŞ</h3>
+            <p>Isı yalıtımlı alüminyum doğrama, cephe ve PVC imalat süreçlerimizde orijinal ASAŞ profillerini tercih ediyoruz.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AYRI WEB PORTALLARINA YÖNLENDİRME -->
+    <section class="section" style="padding-top: 10px;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Web Portalları</span>
+            <h2>İlgili Sayfalara Geçiş</h2>
+          </div>
+        </div>
+
+        <div class="portal-grid">
+          <a href="./urunler/index.html" class="portal-box">
+            <h3>Ürün Kataloğu &amp; Karşılaştırma</h3>
+            <p>Alüminyum kapı &amp; pencere imalatı, PVC pencere, cam balkon, çelik kapı ve duşakabin serilerini teknik tabloyla kıyaslayın.</p>
+            <span class="portal-link">Kataloğa Git →</span>
+          </a>
+
+          <a href="./3d-studyo/index.html" class="portal-box">
+            <h3>3D Model İnceleme Stüdyosu</h3>
+            <p>Mouse ile 360° gezinme, patlatılmış kesit görünümü ve kendi .glb/.obj modellerinizi test etme alanı.</p>
+            <span class="portal-link">3D Stüdyoyu Aç ↗</span>
+          </a>
+
+          <a href="./teklif/index.html" class="portal-box">
+            <h3>Keşif &amp; Metraj Hesaplama</h3>
+            <p>Ölçü ve ürün seçimine göre tahmini bütçe çıkarın ve imalattan halka ücretsiz yerinde keşif randevusu alın.</p>
+            <span class="portal-link">Teklif Hesapla →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOĞRUDAN İLETİŞİM & WHATSAPP -->
+    <section class="section" id="iletisim" style="padding-top: 10px;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Doğrudan Atölye İletişim</span>
+            <h2>Hızlı Arama &amp; WhatsApp Hatlarımız</h2>
+          </div>
+          <p>Ölçü, ücretsiz keşif ve imalattan halka fiyat bilgisi için ekibimize doğrudan ulaşabilirsiniz.</p>
+        </div>
+
+        <div class="portal-grid">
+          <div class="portal-box">
+            <span class="product-series">1. Hat</span>
+            <h3>Yusuf Mert Mandıra</h3>
+            <p class="font-mono" style="font-size:1.05rem; color:var(--ink-900); font-weight:600;">0539 922 20 03</p>
+            <div style="display:flex; gap:8px; margin-top:auto;">
+              <a href="tel:+905399222003" class="btn btn-primary btn-sm" style="flex:1;">Hemen Ara</a>
+              <a href="https://wa.me/905399222003" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="flex:1;">WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="portal-box">
+            <span class="product-series">2. Hat</span>
+            <h3>Murat Mandıra</h3>
+            <p class="font-mono" style="font-size:1.05rem; color:var(--ink-900); font-weight:600;">0543 434 44 19</p>
+            <div style="display:flex; gap:8px; margin-top:auto;">
+              <a href="tel:+905434344419" class="btn btn-primary btn-sm" style="flex:1;">Hemen Ara</a>
+              <a href="https://wa.me/905434344419" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="flex:1;">WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="portal-box">
+            <span class="product-series">3. Hat</span>
+            <h3>Ahmet Akman</h3>
+            <p class="font-mono" style="font-size:1.05rem; color:var(--ink-900); font-weight:600;">0507 169 41 16</p>
+            <div style="display:flex; gap:8px; margin-top:auto;">
+              <a href="tel:+905071694116" class="btn btn-primary btn-sm" style="flex:1;">Hemen Ara</a>
+              <a href="https://wa.me/905071694116" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="flex:1;">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { mountSiteChrome } from './shared/header-footer.js?v=4';
+    import { PVC_PRODUCTS, PVC_FOILS, getCategories, getProductById, renderProductThumbnailSVG } from './shared/products.js?v=4';
+    import { PVC3DEngine } from './shared/pvc-3d-engine.js?v=4';
+
+    mountSiteChrome({ activeSite: 'home', basePath: './' });
+
+    // Hero 3D Önizleme (Serbest mouse gezintili)
+    const heroCanvas = document.getElementById('hero-3d-canvas');
+    const heroEngine = new PVC3DEngine(heroCanvas, {
+      autoRotate: false,
+      showGrid: true,
+      cameraDistance: 3.45
+    });
+
+    let activeHeroProduct = getProductById('ozmurat-82-md');
+    let heroOpen = false;
+    const heroNameEl = document.getElementById('hero-model-name');
+    const heroStudioLink = document.getElementById('hero-studio-link');
+
+    async function loadHeroProduct(id) {
+      activeHeroProduct = getProductById(id);
+      heroNameEl.textContent = activeHeroProduct.name;
+      heroOpen = false;
+      document.getElementById('hero-toggle-open').textContent = 'Kanadı Aç';
+      document.getElementById('hero-toggle-open').classList.remove('active');
+      await heroEngine.loadProduct(activeHeroProduct, './');
+      updateStudioLink();
+    }
+
+    function updateStudioLink() {
+      heroStudioLink.href = `./3d-studyo/index.html?urun=${activeHeroProduct.id}&folyo=${heroEngine.currentFoilId}`;
+    }
+
+    loadHeroProduct('ozmurat-82-md');
+
+    document.querySelectorAll('#hero-model-tabs .tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#hero-model-tabs .tab-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        loadHeroProduct(btn.dataset.id);
+      });
+    });
+
+    document.querySelectorAll('.preview-bottom .foil-swatch').forEach((swatch) => {
+      swatch.addEventListener('click', () => {
+        document.querySelectorAll('.preview-bottom .foil-swatch').forEach((s) => s.classList.remove('active'));
+        swatch.classList.add('active');
+        heroEngine.setFoil(swatch.dataset.foil);
+        updateStudioLink();
+      });
+    });
+
+    document.getElementById('hero-toggle-open').addEventListener('click', (e) => {
+      heroOpen = !heroOpen;
+      heroEngine.setOpenState(heroOpen);
+      e.target.textContent = heroOpen ? 'Kanadı Kapat' : 'Kanadı Aç';
+      e.target.classList.toggle('active', heroOpen);
+    });
+
+    // Kategori Filtreli Ürün Listesi
+    let activeCat = 'Tümü';
+    const catRow = document.getElementById('home-cat-filters');
+    const productGrid = document.getElementById('home-product-grid');
+
+    function renderFilters() {
+      catRow.innerHTML = getCategories()
+        .map((c) => `<button class="cat-btn ${c === activeCat ? 'active' : ''}" data-cat="${c}">${c}</button>`)
+        .join('');
+      catRow.querySelectorAll('.cat-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat;
+          renderFilters();
+          renderProducts();
+        });
+      });
+    }
+
+    function renderProducts() {
+      const items = PVC_PRODUCTS.filter((p) => activeCat === 'Tümü' || p.category === activeCat);
+      productGrid.innerHTML = items
+        .map((product) => {
+          const hasExternal = Boolean(product.modelFile);
+          const swatchesHtml = product.availableFoils
+            .map((fid) => {
+              const foil = PVC_FOILS[fid];
+              const active = fid === product.defaultFoil ? 'active' : '';
+              return `<button class="foil-swatch ${active}" data-product="${product.id}" data-foil="${fid}" style="background:${foil.hex}; width:20px; height:20px;" title="${foil.name}"></button>`;
+            })
+            .join('');
+
+          return `
+            <article class="product-card" data-card-id="${product.id}">
+              <div class="product-stage" data-stage-for="${product.id}">
+                <span class="product-badge">${product.badge}</span>
+                <span class="model-status-chip">${hasExternal ? '3D DOSYA' : '3D HAZIR'}</span>
+                ${renderProductThumbnailSVG(product, product.defaultFoil)}
+              </div>
+              <div class="product-body">
+                <div class="product-series">${product.series}</div>
+                <h3 class="product-title">${product.name}</h3>
+                <p class="product-desc">${product.tagline}</p>
+
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+                  <span style="font-size:0.76rem; color:var(--ink-500); font-weight:600;">Kaplama:</span>
+                  <div style="display:flex; gap:6px;">${swatchesHtml}</div>
+                </div>
+
+                <div class="product-specs-row">
+                  <div class="spec-cell">
+                    <small>Isı Uw</small>
+                    <strong>${product.specs.uValue.split(' ')[0]}</strong>
+                  </div>
+                  <div class="spec-cell">
+                    <small>Ses</small>
+                    <strong>${product.specs.acousticDb}</strong>
+                  </div>
+                  <div class="spec-cell">
+                    <small>Profil</small>
+                    <strong>${product.specs.widthMm.split(' ')[0]} mm</strong>
+                  </div>
+                </div>
+
+                <div class="product-actions">
+                  <a href="./3d-studyo/index.html?urun=${product.id}&folyo=${product.defaultFoil}"
+                     class="btn btn-primary btn-sm"
+                     data-jump-for="${product.id}">
+                    3D Stüdyoda İncele ↗
+                  </a>
+                  <a href="./teklif/index.html?urun=${product.id}" class="btn btn-outline btn-sm">
+                    Teklif
+                  </a>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      productGrid.querySelectorAll('.foil-swatch').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const pid = btn.dataset.product;
+          const fid = btn.dataset.foil;
+          const product = getProductById(pid);
+          const card = productGrid.querySelector(`[data-card-id="${pid}"]`);
+          card.querySelectorAll('.foil-swatch').forEach((s) => s.classList.remove('active'));
+          btn.classList.add('active');
+          const svg = card.querySelector(`[data-stage-for="${pid}"] svg`);
+          if (svg) svg.outerHTML = renderProductThumbnailSVG(product, fid);
+          card.querySelector(`[data-jump-for="${pid}"]`).href = `./3d-studyo/index.html?urun=${pid}&folyo=${fid}`;
+        });
+      });
+    }
+
+    renderFilters();
+    renderProducts();
+  </script>
+</body>
+</html>

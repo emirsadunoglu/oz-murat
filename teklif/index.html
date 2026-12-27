@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Öz Murat Alüminyum Keşif &amp; İletişim — Aracısız kendi atölyemizden imalattan halka Alüminyum Kapı &amp; Pencere İmalatı, PVC Pencere, Cam Balkon, Çelik Kapı ve Duşakabin teklifi alın." />
+  <meta name="keywords" content="Öz Murat Alüminyum iletişim, Pimapen, Akpa, ASAŞ, İmalattan Halka, Yusuf Mert Mandıra, Murat Mandıra" />
+  <title>ÖZ MURAT ALÜMİNYUM — Keşif, Teklif &amp; İletişim</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=4" />
+  <style>
+    .quote-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      padding: 44px 0 72px;
+      align-items: start;
+    }
+
+    .panel-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-800);
+    }
+
+    .field input, .field select, .field textarea {
+      padding: 10px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: var(--bg-page);
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: 2px solid rgba(30, 77, 123, 0.25);
+      border-color: var(--accent-primary);
+      background: var(--bg-surface);
+    }
+
+    .summary-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 90px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.89rem;
+    }
+
+    .summary-line span {
+      color: var(--ink-500);
+    }
+
+    .price-box {
+      margin: 18px 0;
+      padding: 16px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(30, 77, 123, 0.2);
+    }
+
+    .toast-success {
+      display: none;
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 8px;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 960px) {
+      .quote-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <div class="container quote-layout">
+      <section class="panel-card">
+        <span class="eyebrow">İmalattan Halka • Metraj &amp; Keşif Sihirbazı</span>
+        <h1 style="font-size: 1.85rem; margin-bottom: 8px;">Aracısız Kendi Atölyemizden Ön Maliyet Hesaplayın</h1>
+        <p style="color:var(--ink-600); font-size:0.92rem;">
+          Alüminyum Kapı &amp; Pencere İmalatı, PVC Pencere, Cam Balkon, Çelik Kapı veya Duşakabin ölçülerinizi seçin; kendi atölyemizdeki imalat süreçlerinde Pimapen, Akpa ve ASAŞ orijinal profilleriyle hazırladığımız sistemlerin tahmini maliyetini görün.
+        </p>
+
+        <form id="quote-form" class="form-grid">
+          <div class="field full">
+            <label for="q-product">Ürün / Sistem Seçimi</label>
+            <select id="q-product"></select>
+          </div>
+
+          <div class="field">
+            <label for="q-width">Genişlik (cm)</label>
+            <input type="number" id="q-width" min="50" max="600" value="180" required />
+          </div>
+
+          <div class="field">
+            <label for="q-height">Yükseklik (cm)</label>
+            <input type="number" id="q-height" min="50" max="320" value="160" required />
+          </div>
+
+          <div class="field">
+            <label for="q-qty">Adet</label>
+            <input type="number" id="q-qty" min="1" max="200" value="4" required />
+          </div>
+
+          <div class="field">
+            <label for="q-foil">Renk / Kaplama</label>
+            <select id="q-foil"></select>
+          </div>
+
+          <div class="field full">
+            <label for="q-glass">Cam / Panel Tercihi</label>
+            <select id="q-glass">
+              <option value="1">Standart Çift Cam / Panel</option>
+              <option value="1.18" selected>Üçlü Argon Low-E / Zırhlı Güvenlik Paketi</option>
+              <option value="1.28">Akustik Lamine + Solar Kontrol</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="q-name">Ad Soyad / Firma</label>
+            <input type="text" id="q-name" placeholder="Örn. Ahmet Yılmaz" required />
+          </div>
+
+          <div class="field">
+            <label for="q-phone">Telefon</label>
+            <input type="tel" id="q-phone" placeholder="05XX XXX XX XX" required />
+          </div>
+
+          <div class="field full">
+            <label for="q-notes">Adres / Notlar</label>
+            <textarea id="q-notes" rows="3" placeholder="İlçe, montaj katı veya özel notlarınız..."></textarea>
+          </div>
+
+          <div class="field full" style="margin-top:4px;">
+            <button type="submit" class="btn btn-primary" style="width:100%;">
+              Ücretsiz Yerinde Keşif Talebi Gönder
+            </button>
+          </div>
+        </form>
+
+        <div class="toast-success" id="quote-success">
+          ✓ Keşif talebiniz kaydedildi. Teknik ekibimiz ölçülerle ilgili en kısa sürede dönüş yapacaktır.
+        </div>
+      </section>
+
+      <aside class="summary-card">
+        <span class="eyebrow">Teklif Özeti</span>
+        <h2 id="sum-title" style="font-size:1.25rem; margin-bottom:14px;">Öz Murat 82 MD PVC Pencere</h2>
+
+        <div class="summary-line">
+          <span>Toplam Alan</span>
+          <strong class="font-mono" id="sum-area">11.52 m²</strong>
+        </div>
+        <div class="summary-line">
+          <span>Seçilen Kaplama</span>
+          <strong id="sum-foil">Antrasit Gri (RAL 7016)</strong>
+        </div>
+        <div class="summary-line">
+          <span>Isı Değeri</span>
+          <strong class="font-mono" id="sum-uw" style="color:var(--accent-primary);">0.76 W/m²K</strong>
+        </div>
+        <div class="summary-line">
+          <span>Ses Yalıtımı</span>
+          <strong class="font-mono" id="sum-db">46 dB</strong>
+        </div>
+
+        <div class="price-box">
+          <div style="font-size:0.78rem; color:var(--accent-primary); font-weight:600;">Tahmini Maliyet Aralığı (Montaj Dahil)</div>
+          <div id="sum-price" class="font-display" style="font-size:1.65rem; font-weight:700; color:var(--ink-900); margin-top:4px;">
+            ₺65.900 – ₺72.500
+          </div>
+          <div style="font-size:0.74rem; color:var(--ink-500); margin-top:4px;">
+            * Kesin fiyat yerinde ölçüm sonrası belirlenir.
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <a id="sum-3d-link" href="../3d-studyo/index.html" class="btn btn-accent" style="width:100%;">
+            Seçili Ürünü 3D Stüdyoda İncele ↗
+          </a>
+          <a href="../urunler/index.html" class="btn btn-outline btn-sm" style="width:100%;">
+            Diğer Ürünlere Bak
+          </a>
+        </div>
+
+        <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border-light);">
+          <span class="eyebrow" style="margin-bottom:8px;">Doğrudan İletişim &amp; WhatsApp</span>
+          <div style="display:flex; flex-direction:column; gap:10px; font-size:0.84rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div><strong>Yusuf Mert Mandıra</strong><div class="font-mono" style="color:var(--ink-600);">0539 922 20 03</div></div>
+              <div style="display:flex; gap:6px;">
+                <a href="tel:+905399222003" class="btn btn-primary btn-sm">Ara</a>
+                <a href="https://wa.me/905399222003" target="_blank" rel="noopener" class="btn btn-outline btn-sm">WhatsApp</a>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div><strong>Murat Mandıra</strong><div class="font-mono" style="color:var(--ink-600);">0543 434 44 19</div></div>
+              <div style="display:flex; gap:6px;">
+                <a href="tel:+905434344419" class="btn btn-primary btn-sm">Ara</a>
+                <a href="https://wa.me/905434344419" target="_blank" rel="noopener" class="btn btn-outline btn-sm">WhatsApp</a>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div><strong>Ahmet Akman</strong><div class="font-mono" style="color:var(--ink-600);">0507 169 41 16</div></div>
+              <div style="display:flex; gap:6px;">
+                <a href="tel:+905071694116" class="btn btn-primary btn-sm">Ara</a>
+                <a href="https://wa.me/905071694116" target="_blank" rel="noopener" class="btn btn-outline btn-sm">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { mountSiteChrome } from '../shared/header-footer.js?v=4';
+    import { PVC_PRODUCTS, PVC_FOILS, getProductById } from '../shared/products.js?v=4';
+
+    mountSiteChrome({ activeSite: 'quote', basePath: '../' });
+
+    const params = new URLSearchParams(window.location.search);
+    const initialId = params.get('urun') || PVC_PRODUCTS[0].id;
+
+    const productSel = document.getElementById('q-product');
+    const foilSel = document.getElementById('q-foil');
+    const widthEl = document.getElementById('q-width');
+    const heightEl = document.getElementById('q-height');
+    const qtyEl = document.getElementById('q-qty');
+    const glassEl = document.getElementById('q-glass');
+
+    productSel.innerHTML = PVC_PRODUCTS.map(
+      (p) => `<option value="${p.id}" ${p.id === initialId ? 'selected' : ''}>${p.name} (${p.category})</option>`
+    ).join('');
+
+    foilSel.innerHTML = Object.values(PVC_FOILS)
+      .map((f) => `<option value="${f.id}">${f.name}</option>`)
+      .join('');
+
+    function recalculate() {
+      const product = getProductById(productSel.value);
+      const foil = PVC_FOILS[foilSel.value] || PVC_FOILS.anthracite;
+      const w = Math.max(40, Number(widthEl.value) || 100) / 100;
+      const h = Math.max(40, Number(heightEl.value) || 100) / 100;
+      const qty = Math.max(1, Number(qtyEl.value) || 1);
+      const glassMult = Number(glassEl.value) || 1;
+      const foilMult = foil.id === 'white' ? 1 : 1.12;
+
+      const totalSqm = w * h * qty;
+      const baseTotal = totalSqm * product.estimatedBasePricePerSqm * glassMult * foilMult;
+      const low = Math.round(baseTotal * 0.95 / 100) * 100;
+      const high = Math.round(baseTotal * 1.06 / 100) * 100;
+
+      document.getElementById('sum-title').textContent = product.name;
+      document.getElementById('sum-area').textContent = `${totalSqm.toFixed(2)} m²`;
+      document.getElementById('sum-foil').textContent = foil.name;
+      document.getElementById('sum-uw').textContent = product.specs.uValue;
+      document.getElementById('sum-db').textContent = product.specs.acousticDb;
+      document.getElementById('sum-price').textContent = `₺${low.toLocaleString('tr-TR')} – ₺${high.toLocaleString('tr-TR')}`;
+      document.getElementById('sum-3d-link').href = `../3d-studyo/index.html?urun=${product.id}&folyo=${foil.id}`;
+    }
+
+    [productSel, foilSel, widthEl, heightEl, qtyEl, glassEl].forEach((el) => {
+      el.addEventListener('input', recalculate);
+      el.addEventListener('change', recalculate);
+    });
+
+    recalculate();
+
+    document.getElementById('quote-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('quote-success').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Öz Murat Alüminyum 3D Stüdyo — İmalattan halka Alüminyum Kapı &amp; Pencere İmalatı, PVC Pencere, Cam Balkon, Çelik Kapı ve Duşakabin modellerini 360 derece 3D inceleyin." />
+  <meta name="keywords" content="Öz Murat Alüminyum, Pimapen, Akpa, ASAŞ, 3D PVC Model, Alüminyum Kapı Pencere İmalatı, Cam Balkon, Çelik Kapı, Duşakabin" />
+  <title>ÖZ MURAT ALÜMİNYUM 3D Stüdyo — PVC, Alüminyum &amp; Çelik Model İnceleme</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=4" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-page);
+    }
+
+    .studio-workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 280px 1fr 310px;
+      min-height: calc(100vh - 71px);
+    }
+
+    .studio-panel {
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-light);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+    }
+
+    .studio-panel.right {
+      border-right: none;
+      border-left: 1px solid var(--border-light);
+    }
+
+    .panel-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-500);
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .model-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .model-item {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      color: var(--ink-800);
+      transition: all 0.15s ease;
+    }
+
+    .model-item:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-surface);
+    }
+
+    .model-item.active {
+      background: var(--ink-900);
+      border-color: var(--ink-900);
+      color: #FFFFFF;
+    }
+
+    .model-item strong {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 2px;
+    }
+
+    .model-item small {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      opacity: 0.72;
+    }
+
+    .drop-zone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      background: var(--bg-page);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .drop-zone.dragover, .drop-zone:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-primary);
+    }
+
+    /* Orta Aydınlık Mimari Stüdyo Sahnesi */
+    .studio-stage {
+      position: relative;
+      background: radial-gradient(circle at 50% 35%, #FFFFFF 0%, #E7EBF0 100%);
+      display: flex;
+      flex-direction: column;
+      min-height: 540px;
+      user-select: none;
+    }
+
+    #studio-canvas {
+      width: 100%;
+      flex: 1;
+      min-height: 500px;
+      cursor: grab;
+    }
+
+    #studio-canvas:active {
+      cursor: grabbing;
+    }
+
+    .stage-top-bar {
+      position: absolute;
+      top: 16px;
+      left: 18px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stage-badge {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-light);
+      padding: 8px 14px;
+      border-radius: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stage-controls-bar {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-light);
+      padding: 6px 10px;
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 94%;
+    }
+
+    .dock-btn {
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-600);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .dock-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--ink-900);
+    }
+
+    .dock-btn.active {
+      background: var(--ink-900);
+      color: #FFFFFF;
+    }
+
+    .dock-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--border-light);
+      margin: 0 3px;
+    }
+
+    /* Sağ Kontrol Kutuları */
+    .control-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .foil-grid {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .spec-table {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.81rem;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .spec-row span {
+      color: var(--ink-500);
+    }
+
+    .spec-row strong {
+      font-family: var(--font-mono);
+      color: var(--ink-900);
+      text-align: right;
+    }
+
+    @media (max-width: 1140px) {
+      .studio-workspace {
+        grid-template-columns: 1fr;
+      }
+      .studio-panel {
+        border: none;
+        border-bottom: 1px solid var(--border-light);
+      }
+      .studio-stage {
+        min-height: 460px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="studio-workspace">
+    <!-- SOL PANEL: ÜRÜN LİSTESİ & ÖZEL 3D YÜKLEME -->
+    <aside class="studio-panel">
+      <div>
+        <span class="panel-label">Ürün &amp; Sistem Seçimi</span>
+        <div class="model-list" id="studio-product-list"></div>
+      </div>
+
+      <div style="margin-top:auto;">
+        <span class="panel-label">Kendi 3D Modelinizi Test Edin</span>
+        <label class="drop-zone" id="custom-drop-zone" for="custom-model-input">
+          <input type="file" id="custom-model-input" accept=".glb,.gltf,.obj,.stl" hidden />
+          <div style="font-size:0.83rem; font-weight:600; color:var(--ink-800);">3D Dosya Sürükle veya Seç</div>
+          <div style="font-size:0.72rem; color:var(--ink-500); margin-top:3px;">.GLB, .GLTF, .OBJ, .STL</div>
+        </label>
+        <div id="custom-upload-status" style="font-size:0.74rem; color:var(--accent-primary); margin-top:6px; font-family:var(--font-mono);"></div>
+      </div>
+    </aside>
+
+    <!-- ORTA SAHNE: 360° SERBEST MOUSE GEZİNTİLİ 3D GÖSTERİM -->
+    <section class="studio-stage">
+      <div class="stage-top-bar">
+        <div class="stage-badge">
+          <div style="font-family:var(--font-mono); font-size:0.68rem; color:var(--ink-500);" id="hud-series">82 MM PVC</div>
+          <h1 style="font-size:1.08rem; margin-top:1px;" id="hud-title">Öz Murat 82 MD PVC Pencere</h1>
+        </div>
+
+        <div class="stage-badge" style="font-size:0.75rem; color:var(--ink-600);">
+          Sol tık basılı tut: <strong>Etrafında dön</strong> • Sağ tık: <strong>Kaydır</strong> • Tekerlek: <strong>Yakınlaş</strong>
+        </div>
+      </div>
+
+      <div id="studio-canvas"></div>
+
+      <div class="stage-controls-bar">
+        <button class="dock-btn active" data-cam="iso">İzometrik</button>
+        <button class="dock-btn" data-cam="front">Ön</button>
+        <button class="dock-btn" data-cam="side">Yan</button>
+        <button class="dock-btn" data-cam="top">Üst</button>
+        <span class="dock-divider"></span>
+        <button class="dock-btn" id="btn-open-sash">Kanat / Kapı Aç</button>
+        <button class="dock-btn" id="btn-auto-rotate">Otomatik Döndür</button>
+        <button class="dock-btn" id="btn-wireframe">Tel Kafes</button>
+      </div>
+    </section>
+
+    <!-- SAĞ PANEL: KAPLAMA, PATLATMA & TEKNİK ÖZELLİKLER -->
+    <aside class="studio-panel right">
+      <div class="control-box">
+        <span class="panel-label">Renk &amp; Kaplama Seçimi</span>
+        <div id="active-foil-name" style="font-size:0.85rem; font-weight:600; color:var(--ink-900);">Antrasit Gri (RAL 7016)</div>
+        <div class="foil-grid" id="studio-foil-grid"></div>
+      </div>
+
+      <div class="control-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span class="panel-label" style="margin-bottom:0;">Katmanları Ayır (Kesit)</span>
+          <span class="font-mono" id="explode-pct" style="font-size:0.76rem; color:var(--accent-primary);">%0</span>
+        </div>
+        <input type="range" id="explode-slider" min="0" max="100" value="0" style="width:100%; accent-color:var(--accent-primary); cursor:pointer;" />
+      </div>
+
+      <div class="control-box">
+        <span class="panel-label">Teknik Özellikler</span>
+        <div class="spec-table" id="studio-specs"></div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:8px; margin-top:auto;">
+        <a id="studio-quote-btn" href="../teklif/index.html" class="btn btn-accent" style="width:100%;">
+          Bu Ürün İçin Teklif Al →
+        </a>
+        <a href="../urunler/index.html" class="btn btn-outline btn-sm" style="width:100%;">
+          ← Ürün Kataloğuna Dön
+        </a>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module">
+    import { mountSiteChrome } from '../shared/header-footer.js?v=4';
+    import { PVC_PRODUCTS, PVC_FOILS, getProductById } from '../shared/products.js?v=4';
+    import { PVC3DEngine } from '../shared/pvc-3d-engine.js?v=4';
+
+    mountSiteChrome({ activeSite: 'studio', basePath: '../' });
+
+    const params = new URLSearchParams(window.location.search);
+    const initialId = params.get('urun') || PVC_PRODUCTS[0].id;
+    const initialFoil = params.get('folyo');
+
+    const canvasEl = document.getElementById('studio-canvas');
+    const autoRotateBtn = document.getElementById('btn-auto-rotate');
+
+    const engine = new PVC3DEngine(canvasEl, {
+      autoRotate: false,
+      showGrid: true,
+      cameraDistance: 3.6,
+      onUserInteract: () => {
+        isAutoRotate = false;
+        autoRotateBtn.classList.remove('active');
+      }
+    });
+
+    let activeProduct = getProductById(initialId);
+    let isOpen = false;
+    let isAutoRotate = false;
+    let isWireframe = false;
+
+    const listEl = document.getElementById('studio-product-list');
+    const foilGridEl = document.getElementById('studio-foil-grid');
+    const specsEl = document.getElementById('studio-specs');
+
+    function renderProductList() {
+      listEl.innerHTML = PVC_PRODUCTS.map((p) => {
+        const active = p.id === activeProduct.id ? 'active' : '';
+        return `
+          <button class="model-item ${active}" data-id="${p.id}">
+            <strong>${p.name}</strong>
+            <small>${p.category} • ${p.specs.widthMm}</small>
+          </button>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.model-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectProduct(btn.dataset.id);
+        });
+      });
+    }
+
+    function renderFoils(selectedFoilId) {
+      const foils = activeProduct.availableFoils || Object.keys(PVC_FOILS);
+      foilGridEl.innerHTML = foils
+        .map((fid) => {
+          const foil = PVC_FOILS[fid];
+          const active = fid === selectedFoilId ? 'active' : '';
+          return `<button class="foil-swatch ${active}" data-foil="${fid}" style="background:${foil.hex}; width:26px; height:26px;" title="${foil.name}"></button>`;
+        })
+        .join('');
+
+      document.getElementById('active-foil-name').textContent = (PVC_FOILS[selectedFoilId] || PVC_FOILS.anthracite).name;
+
+      foilGridEl.querySelectorAll('.foil-swatch').forEach((sw) => {
+        sw.addEventListener('click', () => {
+          const fid = sw.dataset.foil;
+          foilGridEl.querySelectorAll('.foil-swatch').forEach((x) => x.classList.remove('active'));
+          sw.classList.add('active');
+          document.getElementById('active-foil-name').textContent = PVC_FOILS[fid].name;
+          engine.setFoil(fid);
+        });
+      });
+    }
+
+    function renderSpecs() {
+      const s = activeProduct.specs;
+      const rows = [
+        ['Profil / Kasa', s.widthMm],
+        ['Yapı / Odacık', s.chambers],
+        ['Isı İletkenliği', s.uValue],
+        ['Ses Yalıtımı', s.acousticDb],
+        ['Cam / Panel', s.glassType],
+        ['Conta', s.gaskets],
+        ['Çelik Takviye', s.reinforcement],
+        ['Sınıf', s.energyClass]
+      ];
+      specsEl.innerHTML = rows
+        .map(([k, v]) => `<div class="spec-row"><span>${k}</span><strong>${v}</strong></div>`)
+        .join('');
+    }
+
+    async function selectProduct(id, overrideFoil = null) {
+      activeProduct = getProductById(id);
+      const targetFoil = overrideFoil || activeProduct.defaultFoil;
+
+      const url = new URL(window.location);
+      url.searchParams.set('urun', activeProduct.id);
+      url.searchParams.set('folyo', targetFoil);
+      window.history.replaceState({}, '', url);
+
+      document.getElementById('hud-series').textContent = activeProduct.series;
+      document.getElementById('hud-title').textContent = activeProduct.name;
+      document.getElementById('studio-quote-btn').href = `../teklif/index.html?urun=${activeProduct.id}`;
+
+      isOpen = false;
+      document.getElementById('btn-open-sash').classList.remove('active');
+      document.getElementById('btn-open-sash').textContent = 'Kanat / Kapı Aç';
+      document.getElementById('explode-slider').value = 0;
+      document.getElementById('explode-pct').textContent = '%0';
+      engine.setExplodeFactor(0);
+
+      renderProductList();
+      renderFoils(targetFoil);
+      renderSpecs();
+
+      await engine.loadProduct(activeProduct, '../');
+      engine.setFoil(targetFoil);
+      document.getElementById('custom-upload-status').textContent = '';
+    }
+
+    document.querySelectorAll('[data-cam]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-cam]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        engine.setCameraPreset(btn.dataset.cam);
+      });
+    });
+
+    document.getElementById('btn-open-sash').addEventListener('click', (e) => {
+      isOpen = !isOpen;
+      engine.setOpenState(isOpen);
+      e.target.classList.toggle('active', isOpen);
+      e.target.textContent = isOpen ? 'Kapat' : 'Kanat / Kapı Aç';
+    });
+
+    autoRotateBtn.addEventListener('click', () => {
+      isAutoRotate = !isAutoRotate;
+      engine.setAutoRotate(isAutoRotate);
+      autoRotateBtn.classList.toggle('active', isAutoRotate);
+    });
+
+    document.getElementById('btn-wireframe').addEventListener('click', (e) => {
+      isWireframe = !isWireframe;
+      engine.setWireframe(isWireframe);
+      e.target.classList.toggle('active', isWireframe);
+    });
+
+    document.getElementById('explode-slider').addEventListener('input', (e) => {
+      const pct = Number(e.target.value);
+      document.getElementById('explode-pct').textContent = `%${pct}`;
+      engine.setExplodeFactor(pct / 100);
+    });
+
+    const dropZone = document.getElementById('custom-drop-zone');
+    const fileInput = document.getElementById('custom-model-input');
+    const statusEl = document.getElementById('custom-upload-status');
+
+    async function handleCustomFile(file) {
+      if (!file) return;
+      try {
+        statusEl.textContent = `Yükleniyor: ${file.name}...`;
+        const info = await engine.loadCustomFile(file);
+        document.getElementById('hud-series').textContent = `YÜKLENEN ${info.format}`;
+        document.getElementById('hud-title').textContent = info.fileName;
+        statusEl.textContent = `✓ ${info.fileName} yüklendi`;
+      } catch (err) {
+        statusEl.textContent = err.message;
+      }
+    }
+
+    fileInput.addEventListener('change', (e) => handleCustomFile(e.target.files[0]));
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('dragover');
+    });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      handleCustomFile(e.dataTransfer.files[0]);
+    });
+
+    selectProduct(activeProduct.id, initialFoil);
+  </script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Öz Murat Alüminyum Ürün Kataloğu — Kendi atölyemizdeki imalat süreçlerinde Pimapen, Akpa ve ASAŞ gibi sektörün öncü markalarının orijinal profillerini kullanıyoruz. İmalattan halka Alüminyum Kapı &amp; Pencere İmalatı, PVC Pencere, Cam Balkon, Çelik Kapı ve Duşakabin." />
+  <meta name="keywords" content="Öz Murat Alüminyum, Pimapen, Akpa, ASAŞ, Alüminyum Kapı Pencere İmalatı, PVC Pencere, Cam Balkon, Çelik Kapı, Duşakabin, İmalattan Halka" />
+  <title>ÖZ MURAT ALÜMİNYUM — Ürün Kataloğu &amp; Karşılaştırma</title>
+  <link rel="stylesheet" href="../shared/theme.css?v=4" />
+  <style>
+    .catalog-hero {
+      padding: 48px 0 32px;
+      border-bottom: 1px solid var(--border-light);
+      background: var(--bg-surface);
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 28px 0 30px;
+      flex-wrap: wrap;
+    }
+
+    .category-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-pill {
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      color: var(--ink-600);
+      transition: all 0.15s ease;
+    }
+
+    .cat-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--ink-900);
+    }
+
+    .cat-pill.active {
+      background: var(--ink-900);
+      color: #FFFFFF;
+      border-color: var(--ink-900);
+    }
+
+    .search-box {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      min-width: 260px;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    .search-box:focus {
+      outline: 2px solid rgba(30, 77, 123, 0.25);
+      border-color: var(--accent-primary);
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 10px 0 16px;
+      font-size: 0.82rem;
+      color: var(--ink-600);
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .feature-list li::before {
+      content: '•';
+      color: var(--accent-primary);
+      font-weight: 700;
+    }
+
+    .compare-wrap {
+      margin-top: 64px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+      margin-top: 16px;
+      font-size: 0.86rem;
+    }
+
+    .compare-table th, .compare-table td {
+      padding: 13px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .compare-table th {
+      font-family: var(--font-display);
+      background: var(--bg-page);
+      color: var(--ink-900);
+    }
+
+    .compare-table tr:hover td {
+      background: var(--bg-page);
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="catalog-hero">
+      <div class="container">
+        <span class="eyebrow">İmalattan Halka • Ürün Kataloğu</span>
+        <h1 style="font-size: clamp(1.9rem, 3.4vw, 2.7rem); margin-bottom: 8px;">
+          Alüminyum Kapı &amp; Pencere İmalatı, PVC, Cam Balkon, Çelik Kapı &amp; Duşakabin
+        </h1>
+        <p style="color:var(--ink-600); max-width:680px;">
+          Aracısız kendi atölyemizde üretim yapıyoruz. Kendi atölyemizdeki imalat süreçlerinde Pimapen, Akpa ve ASAŞ gibi sektörün öncü markalarının orijinal profillerini kullanıyoruz.
+        </p>
+      </div>
+    </section>
+
+    <section class="container" style="padding-top: 10px;">
+      <div class="filter-bar">
+        <div class="category-pills" id="category-pills"></div>
+        <input type="search" id="catalog-search" class="search-box" placeholder="Seri veya ürün ara (örn. çelik, 82 mm)..." />
+      </div>
+
+      <div class="product-grid" id="catalog-grid"></div>
+
+      <div class="compare-wrap">
+        <span class="eyebrow">Teknik Kıyaslama</span>
+        <h2 style="font-size: 1.55rem;">Seri Bazlı Teknik Tablo</h2>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Ürün / Sistem</th>
+              <th>Kategori</th>
+              <th>Profil / Kasa</th>
+              <th>Isı Uw</th>
+              <th>Ses</th>
+              <th>Cam / Panel</th>
+              <th>3D İnceleme</th>
+            </tr>
+          </thead>
+          <tbody id="compare-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { mountSiteChrome } from '../shared/header-footer.js?v=4';
+    import { PVC_PRODUCTS, PVC_FOILS, getCategories, getProductById, renderProductThumbnailSVG } from '../shared/products.js?v=4';
+
+    mountSiteChrome({ activeSite: 'catalog', basePath: '../' });
+
+    let activeCategory = 'Tümü';
+    let searchTerm = '';
+
+    const pillsEl = document.getElementById('category-pills');
+    const gridEl = document.getElementById('catalog-grid');
+    const searchEl = document.getElementById('catalog-search');
+    const tbodyEl = document.getElementById('compare-tbody');
+
+    function renderCategories() {
+      pillsEl.innerHTML = getCategories()
+        .map(
+          (cat) =>
+            `<button class="cat-pill ${cat === activeCategory ? 'active' : ''}" data-cat="${cat}">${cat}</button>`
+        )
+        .join('');
+
+      pillsEl.querySelectorAll('.cat-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          renderCategories();
+          renderProducts();
+        });
+      });
+    }
+
+    function renderProducts() {
+      const filtered = PVC_PRODUCTS.filter((p) => {
+        const matchCat = activeCategory === 'Tümü' || p.category === activeCategory;
+        const q = searchTerm.trim().toLowerCase();
+        const matchSearch =
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.series.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (!filtered.length) {
+        gridEl.innerHTML = `
+          <div style="grid-column:1/-1; text-align:center; padding:44px; background:#fff; border-radius:14px; border:1px solid var(--border-light);">
+            <h3>Eşleşen ürün bulunamadı</h3>
+            <p style="color:var(--ink-500); margin-top:6px;">Filtreleri temizleyerek tüm sistemleri görüntüleyebilirsiniz.</p>
+          </div>`;
+        return;
+      }
+
+      gridEl.innerHTML = filtered
+        .map((product) => {
+          const swatchesHtml = product.availableFoils
+            .map((fid) => {
+              const foil = PVC_FOILS[fid];
+              const active = fid === product.defaultFoil ? 'active' : '';
+              return `<button class="foil-swatch ${active}" data-product="${product.id}" data-foil="${fid}" style="background:${foil.hex}; width:20px; height:20px;" title="${foil.name}"></button>`;
+            })
+            .join('');
+
+          return `
+            <article class="product-card" data-card-id="${product.id}">
+              <div class="product-stage" data-stage-for="${product.id}">
+                <span class="product-badge">${product.badge}</span>
+                <span class="model-status-chip">${product.modelFile ? '3D DOSYA' : '3D HAZIR'}</span>
+                ${renderProductThumbnailSVG(product, product.defaultFoil)}
+              </div>
+              <div class="product-body">
+                <div class="product-series">${product.series}</div>
+                <h3 class="product-title">${product.name}</h3>
+                <p class="product-desc">${product.description}</p>
+
+                <ul class="feature-list">
+                  ${product.features.slice(0, 3).map((f) => `<li>${f}</li>`).join('')}
+                </ul>
+
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+                  <span style="font-size:0.76rem; color:var(--ink-500); font-weight:600;">Kaplama:</span>
+                  <div style="display:flex; gap:6px;">${swatchesHtml}</div>
+                </div>
+
+                <div class="product-specs-row">
+                  <div class="spec-cell"><small>Uw</small><strong>${product.specs.uValue.split(' ')[0]}</strong></div>
+                  <div class="spec-cell"><small>Akustik</small><strong>${product.specs.acousticDb}</strong></div>
+                  <div class="spec-cell"><small>Sınıf</small><strong>${product.specs.energyClass}</strong></div>
+                </div>
+
+                <div class="product-actions">
+                  <a href="../3d-studyo/index.html?urun=${product.id}&folyo=${product.defaultFoil}"
+                     class="btn btn-accent btn-sm"
+                     data-jump-for="${product.id}">
+                    3D Stüdyoda İncele ↗
+                  </a>
+                  <a href="../teklif/index.html?urun=${product.id}" class="btn btn-outline btn-sm">Teklif</a>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      gridEl.querySelectorAll('.foil-swatch').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const pid = btn.dataset.product;
+          const fid = btn.dataset.foil;
+          const product = getProductById(pid);
+          const card = gridEl.querySelector(`[data-card-id="${pid}"]`);
+          card.querySelectorAll('.foil-swatch').forEach((s) => s.classList.remove('active'));
+          btn.classList.add('active');
+          const svg = card.querySelector(`[data-stage-for="${pid}"] svg`);
+          if (svg) svg.outerHTML = renderProductThumbnailSVG(product, fid);
+          card.querySelector(`[data-jump-for="${pid}"]`).href = `../3d-studyo/index.html?urun=${pid}&folyo=${fid}`;
+        });
+      });
+    }
+
+    function renderComparisonTable() {
+      tbodyEl.innerHTML = PVC_PRODUCTS.map(
+        (p) => `
+        <tr>
+          <td><strong>${p.name}</strong></td>
+          <td>${p.category}</td>
+          <td class="font-mono">${p.specs.widthMm}</td>
+          <td class="font-mono" style="color:var(--accent-primary); font-weight:600;">${p.specs.uValue}</td>
+          <td class="font-mono">${p.specs.acousticDb}</td>
+          <td>${p.specs.glassType}</td>
+          <td>
+            <a href="../3d-studyo/index.html?urun=${p.id}" style="color:var(--accent-primary); font-weight:600;">
+              3D Aç ↗
+            </a>
+          </td>
+        </tr>`
+      ).join('');
+    }
+
+    searchEl.addEventListener('input', (e) => {
+      searchTerm = e.target.value;
+      renderProducts();
+    });
+
+    renderCategories();
+    renderProducts();
+    renderComparisonTable();
+  </script>
+</body>
+</html>
